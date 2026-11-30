@@ -5,6 +5,10 @@
   <a routerLink="/login" class="alert-link">Fazer login</a>
 </div>
 
+<div class="alert alert-danger" role="alert" *ngIf="erroCadastro">
+  {{ erroCadastro }}
+</div>
+
 <form #f="ngForm" (ngSubmit)="cadastrar(f)">
   <div class="row g-3">
     <div class="col-12">
@@ -59,7 +63,9 @@
     </div>
 
     <div class="col-12 col-md-6 pt-md-4">
-      <button type="submit" class="btn btn-outline-dark w-100 mt-md-2">Confirmar</button>
+      <button type="submit" class="btn btn-outline-dark w-100 mt-md-2" [disabled]="carregando">
+        {{ carregando ? 'Cadastrando...' : 'Confirmar' }}
+      </button>
     </div>
   </div>
 </form>

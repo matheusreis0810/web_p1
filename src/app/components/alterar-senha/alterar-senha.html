@@ -1,0 +1,59 @@
+<div class="container py-4">
+  <h3 class="mb-4">Alterar senha</h3>
+  <p>Informe seu e-mail, a senha temporária e escolha uma nova senha.</p>
+
+  <div class="alert mt-3" *ngIf="mensagem"
+       [class.alert-success]="sucesso"
+       [class.alert-danger]="!sucesso">
+    {{ mensagem }}
+    <div *ngIf="sucesso" class="mt-2">
+      <a routerLink="/login" class="alert-link">Fazer login</a>
+    </div>
+  </div>
+
+  <form #f="ngForm" (ngSubmit)="alterar(f)">
+    <div class="mb-3">
+      <label class="form-label" for="email">E-mail:</label>
+      <input type="email" id="email" name="email" [(ngModel)]="email"
+             #campoEmail="ngModel" class="form-control" required email
+             pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
+             [class.is-invalid]="tentou && campoEmail.invalid">
+      <div class="invalid-feedback">Informe um e-mail válido!</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="senhaTemporaria">Senha temporária:</label>
+      <input type="password" id="senhaTemporaria" name="senhaTemporaria"
+             [(ngModel)]="senhaTemporaria" #campoTemporaria="ngModel"
+             class="form-control" required
+             [class.is-invalid]="tentou && campoTemporaria.invalid">
+      <div class="invalid-feedback">Informe a senha temporária!</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="novaSenha">Nova senha:</label>
+      <input type="password" id="novaSenha" name="novaSenha" [(ngModel)]="novaSenha"
+             #campoNova="ngModel" class="form-control" required minlength="8"
+             pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}"
+             [class.is-invalid]="tentou && campoNova.invalid">
+      <div class="invalid-feedback">Use pelo menos 8 caracteres, com maiúscula, minúscula, número e símbolo.</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="confirmaSenha">Confirme a nova senha:</label>
+      <input type="password" id="confirmaSenha" name="confirmaSenha"
+             [(ngModel)]="confirmaSenha" #campoConfirma="ngModel"
+             class="form-control" required
+             [class.is-invalid]="tentou && (campoConfirma.invalid || senhasDiferentes)">
+      <div class="invalid-feedback">Confirme a nova senha.</div>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="tentou && senhasDiferentes">
+      As senhas não são iguais!
+    </div>
+
+    <button type="submit" class="btn btn-outline-dark" [disabled]="carregando">
+      {{ carregando ? 'Alterando...' : 'Alterar senha' }}
+    </button>
+  </form>
+</div>

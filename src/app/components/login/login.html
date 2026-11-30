@@ -20,8 +20,13 @@
                [class.is-invalid]="tentou && campoSenha.invalid">
         <div class="invalid-feedback">A senha deve ter no mínimo 8 caracteres!</div>
       </div>
+      <div class="alert alert-danger" role="alert" *ngIf="erroLogin">
+        {{ erroLogin }}
+      </div>
       <div class="d-flex justify-content-end">
-        <button type="submit" class="btn btn-outline-dark">Entrar</button>
+        <button type="submit" class="btn btn-outline-dark" [disabled]="carregando">
+          {{ carregando ? 'Entrando...' : 'Entrar' }}
+        </button>
       </div>
       <button type="button" class="btn btn-link link-dark p-0" (click)="esqueciAberto = true">Esqueci minha senha</button>
     </form>

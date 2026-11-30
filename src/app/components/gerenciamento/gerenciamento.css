@@ -1,0 +1,12 @@
+.gerenciamento .card {
+  border-color: var(--uc-suave);
+  border-radius: 1rem;
+}
+
+.gerenciamento .table {
+  background-color: #fff;
+}
+
+.gerenciamento .btn-group .btn {
+  min-width: 6rem;
+}
